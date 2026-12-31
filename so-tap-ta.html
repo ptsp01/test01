@@ -214,6 +214,20 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 .sess li span:last-child{margin-left:auto;font-family:var(--display);font-size:15px;font-variant-numeric:tabular-nums}
 textarea.input{min-height:120px;padding:10px;font-family:ui-monospace,monospace;font-size:16px}
 textarea.note{font-family:var(--body);min-height:84px}
+.bk-fig{background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px;overflow:hidden}
+.bk-fig svg{display:block;width:100%;height:auto}
+.bk-sk{fill:url(#bk-g);stroke:#5B6166;stroke-width:1.8}.bk-ln{fill:none;stroke:#4B4F55;stroke-opacity:.45;stroke-width:1.5;stroke-linecap:round}
+.bk-m1{fill:#D5402B;stroke:#8E2415;stroke-width:1.3}.bk-m1b{fill:#E8694F;stroke:#8E2415;stroke-width:1.3}.bk-m2{fill:#F0A04B;stroke:#A9641B;stroke-width:1.3}
+.bk-hair{fill:#4A4541}.bk-short{fill:#5A6470;stroke:#3C444D;stroke-width:1.5}.bk-shoe{fill:#3F4852}
+.bk-pad{fill:#39424C;stroke:#232A31;stroke-width:2;stroke-linejoin:round}.bk-leg{fill:none;stroke:#7C8894;stroke-width:11;stroke-linecap:round}.bk-mat{fill:#9DB4CF}
+.bk-i1{fill:#2B323A;stroke:#14181C;stroke-width:1.5}.bk-i2{fill:#454F5A;stroke:#14181C;stroke-width:1}.bk-i3{fill:#AEB8C2}
+.bk-floor{stroke:#9AA8B5;stroke-width:3}.bk-lead{fill:none;stroke:#2F7D4F;stroke-width:2}.bk-pt{fill:#2F7D4F}.bk-lb{font:600 27px var(--body);fill:#256B42;paint-order:stroke;stroke:#fff;stroke-width:5px}
+.bk-arr{fill:none;stroke:#1F5FD1;stroke-width:6;stroke-linecap:round}
+.bk-key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2)}.bk-key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}.bk-key .k1{background:#D5402B}.bk-key .k2{background:#F0A04B}
+.bk-what{margin:0;font-size:15px}.bk-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bk-two figure,.bk-move{margin:0}.bk-two figcaption,.bk-move figcaption{font-size:13px;font-weight:600;text-align:center;margin-top:4px;min-height:20px}
+.bk-dose{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:0}.bk-dose dt{font-size:12px;color:var(--ink-3)}.bk-dose dd{margin:0;font-weight:600;font-size:15px}
+.bk-sec h4{margin:0 0 6px;font-size:16px;font-weight:600}
+.bk-path{fill:none;stroke:#1F5FD1;stroke-width:3;stroke-dasharray:7 8;stroke-opacity:.7}
 .fig-box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 12px 10px;display:flex;flex-direction:column;gap:4px}
 .fig{width:100%;height:auto;aspect-ratio:200/164;display:block;max-height:46vh;cursor:pointer}
 .fig .limb,.fig .limb2{fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
@@ -341,6 +355,7 @@ db-row|lung|Chèo tạ đơn một tay|One-arm Dumbbell Row|Tạ đơn|Xô|c
 cable-row|lung|Chèo cáp ngồi|Seated Cable Row|Cáp|Lưng giữa|c
 tbar-row|lung|Chèo T-bar|T-Bar Row|Tạ đòn|Lưng giữa|c
 cs-row|lung|Chèo máy tựa ngực|Chest-supported Row|Máy|Lưng giữa|c
+db-cs-row|lung|Chèo tạ đơn tì ngực ghế dốc|Chest-Supported Dumbbell Row|Tạ đơn|Lưng giữa, xô|c
 inverted-row|lung|Chèo ngược người|Inverted Row|Trọng lượng cơ thể|Lưng giữa|b
 deadlift|lung|Deadlift|Conventional Deadlift|Tạ đòn|Lưng dưới, đùi sau, mông|c
 rack-pull|lung|Kéo tạ từ giá|Rack Pull|Tạ đòn|Lưng trên, lưng dưới|c
@@ -582,6 +597,7 @@ function renderToday(){
   return `
   <section class="sec" style="margin-top:6px"><div class="week">${week}</div></section>
   <section class="sec">${main}</section>
+  ${homeCard()}
   <section class="sec">${dbGuideCard()}</section>
   <section class="sec">${guideCard()}</section>
   <section class="sec"><div class="sec-h"><h2>Nhóm cơ lâu chưa tập</h2><button class="btn sm" data-act="quick">Tạo buổi nhanh</button></div>
@@ -699,7 +715,7 @@ function renderPlans(){
     </div>`;}).join('');
   return `
   <section class="sec" style="margin-top:6px"><div class="sec-h"><h2>Lịch tuần</h2><small>Chọn kế hoạch cho từng ngày</small></div><div class="card sched">${sched}</div></section>
-  <section class="sec"><div class="sec-h"><h2>Kế hoạch superset</h2></div>
+  ${homeCard()}<section class="sec"><div class="sec-h"><h2>Kế hoạch superset</h2></div>
     <div class="row" style="margin-bottom:10px"><button class="btn pri" data-act="new-plan">+ Kế hoạch mới</button><button class="btn" data-act="quick">Tạo nhanh tự động</button></div>
     <div class="stack">${plans || '<div class="card empty">Chưa có kế hoạch nào.</div>'}</div></section>`;
 }
@@ -809,6 +825,245 @@ function openPicker({title, multi=true, group='all', sort='group', onDone, max=1
 }
 
 /* chi tiết bài tập */
+/* ============ HÌNH GIẢI PHẪU & HƯỚNG DẪN CHI TIẾT (bài tập ở nhà) ============ */
+const HOME_MAX_KG = 24; // mức cao nhất trên mặt số PK24, mỗi tay
+const BK = (() => {
+  const add=(p,d,a,n,b)=>[p[0]+d[0]*a+n[0]*b, p[1]+d[1]*a+n[1]*b];
+  const mk=(p,q,s)=>{ const L=Math.hypot(q[0]-p[0],q[1]-p[1])||1, d=[(q[0]-p[0])/L,(q[1]-p[1])/L]; return {p,d,n:[-d[1]*s,d[0]*s],L}; };
+  const f1=x=>x.toFixed(1);
+  function smooth(P,closed=true){
+    const N=P.length, g=j=>closed?P[(j+N)%N]:P[Math.max(0,Math.min(N-1,j))]; let o='M'+f1(P[0][0])+','+f1(P[0][1]);
+    for(let i=0;i<(closed?N:N-1);i++){ const a=g(i-1),b=g(i),c=g(i+1),e=g(i+2);
+      o+=`C${f1(b[0]+(c[0]-a[0])/6)},${f1(b[1]+(c[1]-a[1])/6)} ${f1(c[0]-(e[0]-b[0])/6)},${f1(c[1]-(e[1]-b[1])/6)} ${f1(c[0])},${f1(c[1])}`; }
+    return o+(closed?'Z':'');
+  }
+  const loc=(f,uv,s)=>uv.map(([u,v])=>add(f.p,f.d,u*(s?f.L:1),f.n,v));
+  const shp=(f,uv,c,s=true)=>`<path class="${c}" d="${smooth(loc(f,uv,s))}"/>`;
+  const lin=(f,uv,s=true)=>`<path class="bk-ln" d="${smooth(loc(f,uv,s),false)}"/>`;
+  const mid=(f,u,v,s=true)=>loc(f,[[u,v]],s)[0];
+  // tạ đơn: 'end' = nhìn từ đầu tạ, [x,y] = hướng tay cầm khi nhìn ngang
+  function bell(c,ax){
+    if(ax==='end') return [`<circle cx="${c[0]}" cy="${c[1]}" r="30" class="bk-i1"/><circle cx="${c[0]}" cy="${c[1]}" r="21" class="bk-i2"/><circle cx="${c[0]}" cy="${c[1]}" r="7" class="bk-i3"/>`];
+    const a=Math.atan2(ax[1],ax[0])*180/Math.PI; let r=`<g transform="translate(${f1(c[0])},${f1(c[1])}) rotate(${f1(a)})"><rect x="-26" y="-5" width="52" height="10" class="bk-i3"/>`;
+    [-1,1].forEach(s=>[[21,27],[31,27],[41,24],[51,20]].forEach(([x,h])=>{ r+=`<rect x="${s>0?x:-x-9}" y="${-h}" width="9" height="${2*h}" rx="2.5" class="bk-i${x%20===1?1:2}"/>`; }));
+    return [r+'</g>'];
+  }
+  const fist=w=>`<path class="bk-sk" d="${smooth([[-13,13],[-15,-2],[-8,-13],[8,-13],[15,-2],[12,13]].map(([x,y])=>[w[0]+x,w[1]+y]))}"/>`+[-6,0,6].map(k=>`<path class="bk-ln" d="M${f1(w[0]+k)},${f1(w[1]-11)}v13"/>`).join('');
+  function arm(S,E,W,o,an){
+    const f=mk(S,E,1), g=mk(E,W,1), b=o.bs, m=o.far?{}:o.mus; let r='';
+    r+=shp(g,[[-.06,-13],[.18,-21],[.45,-18],[.95,-11],[1.02,0],[.95,11],[.45,16],[.18,20],[-.06,14]],'bk-sk')+lin(g,[[.12,6],[.4,5],[.8,3]]);
+    r+=shp(f,[[-.12,-18],[.1,-29],[.4,-27],[.75,-20],[1.03,-14],[1.06,8],[.75,21],[.4,28],[.1,28],[-.12,20]],'bk-sk');
+    if(m.tri){ r+=shp(f,[[.28,-b*25],[.45,-b*28],[.72,-b*21],[.95,-b*12],[.72,-b*7],[.42,-b*6]],'bk-m'+m.tri)+lin(f,[[.4,-b*17],[.65,-b*15],[.85,-b*12]]); an.tri=mid(f,.62,-b*16); }
+    if(m.bi){ r+=shp(f,[[.3,b*22],[.5,b*27],[.72,b*22],[.94,b*10],[.74,b*3],[.45,b*3]],'bk-m'+m.bi)+lin(f,[[.42,b*13],[.65,b*13],[.85,b*8]]); an.bi=mid(f,.62,b*14); }
+    r+=lin(f,[[.35,b*2],[.6,b*3],[.88,b*2]]);
+    if(!o.far){
+      r+=shp(f,[[-.24,-4],[-.16,-26],[.1,-32],[.34,-22],[.5,0],[.34,20],[.1,31],[-.16,24]],m.fd?'bk-m'+m.fd:'bk-sk');
+      if(m.rd){ r+=shp(f,[[-.22,-b*4],[-.15,-b*25],[.1,-b*31],[.33,-b*21],[.44,-b*4],[.2,-b*5]],'bk-m'+m.rd); an.rd=mid(f,.12,-b*18); }
+      if(m.fd) an.fd=mid(f,.12,0);
+      r+=[-13,0,13].map(v=>lin(f,[[-.12,v],[.12,v*1.1],[.38,v*.5]])).join('');
+    }
+    if(o.db) r+=bell(W,o.db);
+    return r+fist(W);
+  }
+  function leg(H,K,A,ks,toe,shorts){
+    const g=mk(K,A,ks), f=mk(H,K,ks), tn=[-toe[1],toe[0]], sd=(g.d[0]*tn[0]+g.d[1]*tn[1])>=0?1:-1, sn=[tn[0]*sd,tn[1]*sd];
+    let r=`<path class="bk-shoe" d="${smooth([[-18,8],[-20,48],[20,52],[72,52],[76,38],[40,26],[14,4]].map(([t,d])=>add(A,toe,t,sn,d)))}"/>`;
+    r+=shp(g,[[-.12,-20],[.1,-32],[.32,-34],[.65,-20],[1.02,-13],[1.04,12],[.65,15],[.3,21],[0,28],[-.14,12]],'bk-sk')+lin(g,[[.12,-10],[.4,-14],[.62,-9]]);
+    r+=shp(f,[[-.1,-44],[.25,-43],[.6,-35],[.95,-27],[1.1,-8],[1.05,20],[.75,31],[.35,42],[-.1,46]],'bk-sk');
+    if(shorts) r+=shp(f,[[-.15,-46],[.2,-45],[.52,-39],[.56,0],[.5,37],[.15,45],[-.18,46]],'bk-short');
+    return r+lin(f,[[.62,10],[.78,12],[.93,6]]);
+  }
+  function torso(H,S,s,m,an){
+    const T=mk(H,S,s); T.L=1; const sh=(uv,c)=>shp(T,uv,c,false), li=uv=>lin(T,uv,false); let r='';
+    r+=sh([[185,26],[212,20],[240,22],[250,-6],[240,-26],[212,-26],[185,-36]],'bk-sk')+li([[205,14],[225,8],[243,-8]]);
+    r+=sh([[233,10],[236,30],[243,36],[249,34],[253,38],[258,37],[264,47],[272,38],[284,37],[300,30],[311,8],[310,-16],[294,-36],[268,-40],[246,-28]],'bk-sk');
+    r+=sh([[284,34],[302,30],[315,8],[313,-18],[296,-40],[266,-44],[250,-32],[262,-20],[276,-8],[284,6]],'bk-hair')+sh([[262,-12],[274,-12],[277,-4],[268,0],[260,-4]],'bk-sk')+li([[276,24],[277,31]])+li([[250,28],[250,34]]);
+    r+=sh([[-30,34],[20,37],[70,35],[110,40],[145,52],[175,51],[198,36],[210,16],[210,-24],[185,-42],[135,-44],[85,-36],[40,-38],[-10,-50],[-38,-34],[-42,5]],'bk-sk')+li([[118,34],[112,12],[98,-10]]);
+    [45,68,91].forEach(u=>r+=li([[u,33],[u-2,20]])); r+=li([[30,18],[65,17],[100,20]]); [80,97,114].forEach(u=>r+=li([[u,4],[u+8,-8],[u+4,-18]]));
+    if(m.chest){ r+=sh([[118,40],[145,52],[172,51],[194,38],[200,18],[188,2],[160,4],[134,14]],'bk-m'+(m.chest===1&&m.up?'1b':m.chest)); an.chest=mid(T,140,30,false);
+      if(m.up){ r+=sh([[150,53],[172,51],[194,38],[201,18],[190,8],[172,20],[156,36]],'bk-m1'); an.up=mid(T,168,40,false); }
+      for(let k=0;k<4;k++) r+=li([[146+k*11,49-k*4],[164+k*8,30-k*5],[188+k*2,12]]); }
+    if(m.lat){ r+=sh([[178,-34],[184,-8],[158,10],[118,8],[78,-8],[46,-26],[58,-37],[90,-37],[135,-43]],'bk-m'+m.lat)+li([[165,-14],[115,-14],[66,-29]])+li([[160,-28],[115,-28],[75,-33]])+li([[165,0],[125,-2],[95,-10]]); an.lat=mid(T,104,-16,false); }
+    if(m.mb){ r+=sh([[128,-43],[186,-42],[208,-27],[204,-14],[182,-20],[150,-26]],'bk-m'+m.mb)+li([[145,-36],[196,-22]]); an.mb=mid(T,150,-35,false); }
+    if(m.abs){ r+=sh([[-8,36],[30,38],[70,36],[112,40],[118,24],[70,16],[25,16],[-6,20]],'bk-m'+m.abs); [22,46,70,94].forEach(u=>r+=li([[u,37],[u-2,18]])); an.abs=mid(T,58,27,false); }
+    if(m.obl){ r+=sh([[6,14],[40,13],[80,13],[106,17],[104,-4],[70,-16],[30,-18],[4,-10]],'bk-m'+m.obl); [25,50,75].forEach(u=>r+=li([[u,10],[u+12,-10]])); an.obl=mid(T,50,-2,false); }
+    r+=sh([[-32,37],[8,39],[6,-46],[-14,-52],[-40,-36],[-44,5]],'bk-short'); return r;
+  }
+  const P=(...pts)=>'M'+pts.map(p=>f1(p[0])+','+f1(p[1])).join('L')+'Z';
+  // ghế nghiêng: b = chân tựa lưng, d = hướng tựa, n = mặt đệm
+  const benchInc=(b,d,n,seat)=>{ const q=(u,v)=>add(b,d,u,n,v), t=q(210,-10); return `<path class="bk-leg" d="M${b[0]-28},${b[1]+30}L${b[0]-62},600M${b[0]-28},${b[1]+30}L${b[0]+190},600M${f1(t[0])},${f1(t[1])}L${b[0]+100},${b[1]+110}M${b[0]-95},602h66M${b[0]+155},602h72"/><path class="bk-pad" d="${P(q(0,11),q(seat.len||300,11),q(seat.len||300,-11),q(0,-11))}"/><rect x="${b[0]-128}" y="${b[1]+2}" width="126" height="22" rx="7" class="bk-pad"/>`; };
+  const benchFlat=(x0,x1,y)=>`<path class="bk-leg" d="M${x0+70},${y+20}V600M${x1-70},${y+20}V600M${x0+35},602h70M${x1-105},602h70"/><rect x="${x0}" y="${y}" width="${x1-x0}" height="24" rx="8" class="bk-pad"/>`;
+  const X = {
+    'db-incline':{vb:[30,0,700,625], s:-1, mus:{chest:1,up:1,fd:2,tri:2}, bs:-1, db:'end',
+      bench:()=>benchInc([289,449],[.819,-.574],[-.574,-.819],{len:318}),
+      A:{H:[300,400],S:[456,289],E:[420,372],W:[424,258],K:[142,388],F:[152,545]}, B:{E:[474,166],W:[468,54]}, legs:[-1,0], far:[24,-8], big:'B',
+      lab:[['up','Ngực trên',205,175],['chest','Ngực giữa',205,240],['fd','Vai trước',585,400],['tri','Tay sau',600,110]], arr:['M532,150V52','M532,50V148']},
+    'db-bench':{vb:[0,60,760,565], s:-1, mus:{chest:1,fd:2,tri:2}, bs:-1, db:'end',
+      bench:()=>benchFlat(238,628,440),
+      A:{H:[290,392],S:[482,396],E:[446,470],W:[449,356],K:[136,398],F:[142,545]}, B:{E:[488,272],W:[482,160]}, legs:[-1,0], far:[24,-8], big:'B',
+      lab:[['chest','Ngực giữa',300,250],['fd','Vai trước',580,555],['tri','Tay sau',595,215]], arr:['M546,268V170','M546,168V266']},
+    'db-row':{vb:[90,90,620,535], s:-1, mus:{lat:1,mb:1,rd:2,bi:2}, bs:1, db:[1,0], ang:true,
+      bench:()=>benchFlat(180,600,440),
+      A:{H:[472,292],S:[278,258],E:[292,381],W:[296,492],K:[462,440],F:[494,548]}, B:{E:[395,218],W:[374,328]}, legs:[-1,0], ks:1,
+      farLeg:{K:[410,428],F:[555,428],toe:[1,.12]}, farArm:{E:[262,350],W:[256,428]}, big:'A',
+      lab:[['mb','Lưng giữa',385,125],['lat','Lưng xô',480,170],['rd','Vai sau',225,140],['bi','Tay trước',238,400]], arr:['M400,540V478']},
+    'db-cs-row':{vb:[30,-20,700,645], s:1, mus:{lat:1,mb:1,rd:2,bi:2}, bs:-1, db:[1,0], ang:true,
+      bench:()=>benchInc([372,420],[.70,-.714],[-.714,-.70],{len:252}),
+      A:{H:[330,358],S:[470,215],E:[480,338],W:[482,448],K:[252,484],F:[118,528]}, B:{E:[358,264],W:[366,374]}, legs:[1,0], ks:-1, far:[22,-6], footToe:[.88,.47], big:'A',
+      lab:[['mb','Lưng giữa',290,90],['lat','Lưng xô',215,170],['rd','Vai sau',350,25],['bi','Tay trước',590,330]], arr:['M585,480V410']},
+    'dead-bug':{vb:[-10,190,930,420], s:-1, mus:{abs:1,obl:2}, bs:-1, floor:592, ang:true,
+      bench:()=>'<rect x="0" y="592" width="910" height="12" rx="5" class="bk-mat"/>',
+      A:{H:[400,545],S:[596,545],E:[590,422],W:[588,312],K:[396,388],F:[240,392]}, B:{E:[590,422],W:[588,312],K:[250,498],F:[96,486]}, legs:[0,-1],
+      farLeg:{A:{K:[414,380],F:[258,384]},B:{K:[414,380],F:[258,384]},toe:[0,-1]}, farArm:{A:{E:[614,414],W:[612,304]},B:{E:[716,500],W:[826,478]}}, big:'B',
+      lab:[['abs','Bụng trước, bụng sâu',480,222],['obl','Bụng chéo',385,262]], arr:['M330,330L200,430','M640,330L760,420']}
+  };
+  const J=['H','S','E','W','K','F'];
+  function pose(x,k){ // k: 0 = A, 1 = B
+    const m=(a,b)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
+    const swing=(o0,a,o1,b,o)=>{ const l0=Math.hypot(a[0]-o0[0],a[1]-o0[1]), l1=Math.hypot(b[0]-o1[0],b[1]-o1[1]); let t0=Math.atan2(a[1]-o0[1],a[0]-o0[0]), dt=Math.atan2(b[1]-o1[1],b[0]-o1[0])-t0; if(dt>Math.PI) dt-=2*Math.PI; if(dt<-Math.PI) dt+=2*Math.PI; const l=l0+(l1-l0)*k,t=t0+dt*k; return [o[0]+l*Math.cos(t),o[1]+l*Math.sin(t)]; };
+    const A=x.A, B=Object.assign({},x.A,x.B), r={}; J.forEach(j=>r[j]=m(A[j],B[j]));
+    if(x.ang){ r.E=swing(A.S,A.E,B.S,B.E,r.S); r.W=swing(A.E,A.W,B.E,B.W,r.E); r.K=swing(A.H,A.K,B.H,B.K,r.H); r.F=swing(A.K,A.F,B.K,B.F,r.K); }
+    const two=(q,j,o)=>{ if(!q.A) return q[j]; return o?swing(o[0],q.A[j],o[0],q.B[j],o[0]):m(q.A[j],q.B[j]); };
+    if(x.farArm){ const s=[r.S[0]+8,r.S[1]-6]; r.fE=two(x.farArm,'E',[s]); r.fW=x.farArm.A?swing(x.farArm.A.E,x.farArm.A.W,x.farArm.B.E,x.farArm.B.W,r.fE):x.farArm.W; r.fS=s; }
+    return r;
+  }
+  function side(x,k){
+    const r=pose(x,k), an={}, ks=x.ks||1, toe=x.footToe||x.legs, d=x.far||[0,0], off=p=>[p[0]+d[0],p[1]+d[1]]; let o='';
+    if(x.farArm) o+=`<g opacity=".5">${arm(r.fS,r.fE,r.fW,{bs:x.bs,far:1,mus:{}},{})}</g>`;
+    else o+=`<g opacity=".45">${arm(off(r.S),off(r.E),off(r.W),{bs:x.bs,far:1,db:x.db,mus:{}},{})}</g>`;
+    const fl=x.farLeg, bench=x.bench();
+    if(!fl) o=`<g opacity=".45">${leg([r.H[0]+(r.K[0]-r.H[0])*.3+26,r.H[1]+(r.K[1]-r.H[1])*.3],[r.K[0]+26,r.K[1]],[r.F[0]+26,r.F[1]],ks,toe,1)}</g>`+(x.s>0?o+bench:bench+o);
+    else { const q=fl.A?fl.A:fl; o=bench+`<g opacity=".5">${leg([r.H[0]+8,r.H[1]-4],q.K,q.F,ks,fl.toe,1)}</g>`+o; }
+    o+=torso(r.H,r.S,x.s,x.mus,an)+leg(r.H,r.K,r.F,ks,toe,1)+arm(r.S,r.E,r.W,{bs:x.bs,db:x.db,mus:x.mus},an);
+    return {o,an};
+  }
+  /* ép ngực: nhìn từ trên xuống */
+  const FLY={vb:[0,0,760,640], big:'A', db:1, lab:[['chest','Ngực giữa',520,330],['fd','Vai trước',560,75],['bi','Tay trước',185,330]], arr:['M150,120Q215,60 290,82M610,120Q545,60 470,82','']};
+  function top(k){
+    const an={}, c=380, ez=[232,176], ee=[262,214], wz=[120,170], we=[346,222], m=(a,b)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k], E=m(ez,ee), W=m(wz,we);
+    let bench='<rect x="318" y="26" width="124" height="430" rx="16" class="bk-pad"/><path class="bk-leg" d="M300,40H460"/>', L='';
+    const sh=(p,cl)=>`<path class="${cl}" d="${smooth(p)}"/>`, ln=p=>`<path class="bk-ln" d="${smooth(p,false)}"/>`;
+    L+=sh([[350,610],[352,640],[318,644],[300,628],[306,600]],'bk-shoe');
+    L+=sh([[378,430],[372,500],[352,580],[340,612],[308,612],[298,575],[298,500],[306,420],[340,400]],'bk-sk')+ln([[330,470],[322,530],[326,570]])+ln([[312,592],[325,600],[338,592]]);
+    const half='<g>'+L+sh([[380,398],[380,452],[368,512],[298,508],[297,440],[308,392],[340,384]],'bk-short')+'</g>';
+    let t=sh([[382,112],[358,120],[352,138],[318,148],[292,166],[290,200],[304,235],[312,290],[318,340],[308,398],[382,404]],'bk-sk')+ln([[352,138],[366,152],[378,156]])+ln([[312,250],[330,262]])+ln([[314,275],[334,286]])+ln([[318,300],[336,310]])+ln([[344,262],[340,320],[352,390]])+[285,318,350].map(y=>ln([[346,y],[378,y+4]])).join('');
+    t+=sh([[377,166],[350,158],[318,168],[298,196],[306,226],[330,246],[360,246],[377,232]],'bk-m1')+[[176,186],[198,206],[220,218]].map(([a,b])=>ln([[372,a],[340,(a+b)/2],[308,b-8]])).join('');
+    const f=mk([306,174],E,1), g=mk(E,W,1);
+    t+=shp(g,[[-.08,-12],[.2,-19],[.5,-16],[1,-10],[1,10],[.5,15],[.2,18],[-.08,13]],'bk-sk')+lin(g,[[.15,3],[.8,2]]);
+    t+=shp(f,[[-.15,-14],[.2,-23],[.6,-21],[1.05,-13],[1.08,10],[.6,20],[.2,24],[-.15,18]],'bk-sk')+shp(f,[[.38,-14],[.65,-17],[.95,-6],[.95,6],[.65,14],[.38,12]],'bk-m2')+lin(f,[[.5,-2],[.85,0]]);
+    t+=shp(f,[[-.35,-6],[-.15,-26],[.2,-25],[.5,-3],[.3,22],[-.05,24]],'bk-m2')+lin(f,[[-.15,-10],[.3,-4]])+lin(f,[[-.12,8],[.25,8]]);
+    t+=bell(W,[0,1])+fist(W);
+    an.chest=[430,222]; an.fd=[760-mid(f,.05,0)[0],mid(f,.05,0)[1]]; an.bi=mid(f,.68,0);
+    const head=sh([[380,24],[352,34],[342,66],[350,100],[366,122],[380,126],[394,122],[410,100],[418,66],[408,34]],'bk-sk')+sh([[380,18],[350,28],[338,62],[346,58],[362,46],[380,44],[398,46],[414,58],[422,62],[410,28]],'bk-hair')+ln([[360,72],[370,70]])+ln([[390,70],[400,72]])+ln([[380,76],[376,92],[384,93]])+ln([[368,105],[380,108],[392,105]]);
+    const mir=s=>s+`<g transform="matrix(-1,0,0,1,${2*c},0)">${s}</g>`;
+    return {o:bench+mir(half)+`<path class="bk-sk" d="M362,96h36v52h-36z"/>`+mir(t)+head, an};
+  }
+  // nhìn từ phía chân: thấy đường vòng cung của tay
+  const FV=[30,110,700,505];
+  function front(k){
+    const c=380, sw=(o,a,b)=>{ const t0=Math.atan2(a[1],a[0]), t1=Math.atan2(b[1],b[0]), l0=Math.hypot(...a), l1=Math.hypot(...b), t=t0+(t1-t0)*k, l=l0+(l1-l0)*k; return [o[0]+l*Math.cos(t),o[1]+l*Math.sin(t)]; };
+    const S=[472,398], E=sw(S,[112,14],[40,-106]), W=sw(E,[100,-48],[-88,-70]), sh=(p,cl)=>`<path class="${cl}" d="${smooth(p)}"/>`, ln=p=>`<path class="bk-ln" d="${smooth(p,false)}"/>`;
+    const path=[]; for(let i=0;i<=12;i++){ const q=i/12, at=(a,b)=>{const t0=Math.atan2(a[1],a[0]),t1=Math.atan2(b[1],b[0]),l0=Math.hypot(...a),l1=Math.hypot(...b),t=t0+(t1-t0)*q,l=l0+(l1-l0)*q;return [l*Math.cos(t),l*Math.sin(t)];}, u=at([112,14],[40,-106]), v=at([100,-48],[-88,-70]); path.push([S[0]+u[0]+v[0],S[1]+u[1]+v[1]]); }
+    const mir=s=>s+`<g transform="matrix(-1,0,0,1,${2*c},0)">${s}</g>`;
+    let o=`<path class="bk-leg" d="M380,470V600M300,602H460"/><rect x="312" y="446" width="136" height="26" rx="8" class="bk-pad"/>`;
+    o+=sh([[380,318],[352,326],[340,356],[346,388],[380,404],[414,388],[420,356],[408,326]],'bk-sk')+sh([[362,372],[380,366],[398,372],[380,380]],'bk-sk')+ln([[366,350],[380,342],[394,350]]);
+    let t=sh([[382,386],[430,374],[470,376],[486,402],[474,432],[440,446],[382,447]],'bk-sk')+sh([[383,390],[425,376],[460,378],[466,398],[446,418],[410,420],[383,412]],'bk-m1')+ln([[392,398],[430,390],[462,390]])+ln([[392,408],[430,404],[458,402]])+ln([[384,432],[430,434]]);
+    const f=mk(S,E,-1), g=mk(E,W,-1);
+    t+=shp(g,[[-.06,-13],[.18,-21],[.45,-18],[.95,-11],[1.02,0],[.95,11],[.45,16],[.18,20],[-.06,14]],'bk-sk')+lin(g,[[.12,5],[.8,3]]);
+    t+=shp(f,[[-.12,-18],[.1,-27],[.4,-25],[.75,-19],[1.03,-14],[1.06,10],[.75,20],[.4,26],[.1,26],[-.12,20]],'bk-sk')+shp(f,[[.32,20],[.52,25],[.75,19],[.95,8],[.74,3],[.46,3]],'bk-m2');
+    t+=shp(f,[[-.24,-4],[-.16,-24],[.1,-29],[.34,-20],[.46,0],[.34,20],[.1,29],[-.16,24]],'bk-m2')+[-10,2,14].map(v=>lin(f,[[-.1,v],[.32,v*.6]])).join('')+bell(W,'end')+fist(W);
+    return {o:mir(`<path d="${smooth(path,false)}" class="bk-path"/>`)+o+mir(t),an:{}};
+  }
+  const has=id=>id==='db-fly'||!!X[id];
+  const spec=id=>id==='db-fly'?FLY:X[id];
+  const raw=(id,k,big)=>id==='db-fly'?(big?top(k):front(k)):side(X[id],k);
+  const vb=(id,big)=>(id==='db-fly'&&!big?FV:spec(id).vb);
+  const bg=(id,big)=>{ const x={vb:vb(id,big)}; return (id==='db-fly'&&big)||id==='dead-bug'?'':`<path d="M${x.vb[0]+10},603H${x.vb[0]+x.vb[2]-10}" class="bk-floor"/>`; };
+  function svg(id,k,o={}){
+    const x=spec(id), r=raw(id,k,o.labels), V=vb(id,o.labels); let e='';
+    if(o.labels){ (x.arr||[]).forEach((a,i)=>{ if(a && (i===0 || id==='dead-bug')) e+=`<path class="bk-arr" d="${a}" marker-end="url(#bk-ar)"/>`; });
+      x.lab.forEach(([m,t,lx,ly])=>{ const p=r.an[m], left=lx<p[0]; e+=`<path class="bk-lead" d="M${lx+(left?6:-6)},${ly-8}L${f1(p[0])},${f1(p[1])}"/><circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="4" class="bk-pt"/><text x="${lx}" y="${ly}" text-anchor="${left?'end':'start'}" class="bk-lb" ${x.vb[2]>800?'style="font-size:32px"':''}>${t}</text>`; }); }
+    return `<svg viewBox="${V.join(' ')}" role="img" aria-label="${esc(EX[id].vn)}${o.cap?': '+o.cap:''}">${bg(id,o.labels)}<g class="bk-body">${r.o}</g>${e}</svg>`;
+  }
+  const defs='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="bk-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBFAF9"/><stop offset="1" stop-color="#CFCCC9"/></linearGradient><marker id="bk-ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1F5FD1"/></marker></defs></svg>';
+  return {has,spec,raw,bg,vb,svg,defs};
+})();
+
+/* a/b: chú thích tư thế đầu và cuối; t = giây pha 1 (A→B), pha 2 (B→A) */
+const BOOK = {
+  'db-incline':{what:'Đẩy hai tạ lên khi nằm trên ghế dốc. Phần ngực trên làm việc nhiều hơn so với ghế phẳng.', sub:'Vai trước, tay sau', bench:'Dốc 30°', rep:'8–12 lần', rest:'90 giây', tempo:'Đẩy 1 · Hạ 3', t:[1.2,3], a:'Hạ · hít vào', b:'Đẩy · thở ra',
+    pre:['Chỉnh lưng ghế khoảng 30°, lắc thử xem chốt đã khóa. Nâng nhẹ phần đệm ngồi nếu ghế có.','Ngồi xuống, dựng hai tạ trên đùi. Ngả người và dùng gối đưa từng tạ lên vai.','Hai bàn chân đặt chắc trên sàn, kéo hai bả vai ra sau và xuống.'],
+    steps:['Bắt đầu với tạ ngang ngực trên, cẳng tay thẳng đứng.','Thở ra, đẩy hai tạ thẳng lên tới khi tay gần duỗi hết.','Hít vào, hạ chậm 3 giây về vị trí đầu.'],
+    err:[['Ghế quá dốc','vai làm thay ngực. Hạ ghế về khoảng 30°.'],['Khuỷu bè ngang vai','vai dễ bị ép. Khép khuỷu về khoảng 45–70° so với thân.'],['Đập hai tạ vào nhau ở trên','có thể làm lệch khóa tạ. Dừng khi hai tạ còn cách nhau.']]},
+  'db-row':{what:'Chống một tay và một gối lên ghế, kéo tạ bằng tay còn lại. Lưng dưới được đỡ nên nhẹ hơn chèo đứng cúi người.', sub:'Vai sau, tay trước', bench:'Phẳng', rep:'8–12 lần mỗi bên', rest:'90 giây', tempo:'Kéo 1 · Hạ 3', t:[1.2,3], a:'Hạ · hít vào', b:'Kéo · thở ra',
+    pre:['Để ghế phẳng. Đặt một gối và bàn tay cùng bên lên ghế.','Chân kia đứng vững trên sàn, gối hơi cong.','Lưng thẳng từ đầu tới hông, mắt nhìn xuống sàn.'],
+    steps:['Để tạ treo thẳng dưới vai, vai không rũ xuống.','Thở ra, kéo khuỷu về phía hông, tạ đi sát thân.','Dừng 1 giây khi khuỷu cao hơn lưng một chút.','Hít vào, hạ chậm 3 giây. Đủ số lần thì đổi bên.'],
+    err:[['Xoay người để giật tạ','lưng dưới bị xoắn. Giảm kg, giữ hai vai song song với sàn.'],['Kéo tạ lên ngực','tay trước làm thay lưng. Kéo khuỷu về hông.'],['Lưng cong','siết bụng, đẩy ngực dài về phía trước.']]},
+  'db-bench':{what:'Đẩy hai tạ lên khi nằm trên ghế phẳng. Đây là bài chính cho phần ngực giữa.', sub:'Vai trước, tay sau', bench:'Phẳng 0°', rep:'8–12 lần', rest:'90 giây', tempo:'Đẩy 1 · Hạ 3', t:[1.2,3], a:'Hạ · hít vào', b:'Đẩy · thở ra',
+    pre:['Hạ lưng ghế về phẳng, kiểm tra chốt.','Ngồi đầu ghế, dựng tạ trên đùi rồi nằm xuống, đưa tạ lên cạnh ngực.','Đầu, lưng trên và mông chạm ghế, hai bàn chân chạm sàn.'],
+    steps:['Bắt đầu với tạ cạnh ngực giữa, cẳng tay thẳng đứng.','Thở ra, đẩy tạ thẳng lên trên vai.','Hít vào, hạ chậm 3 giây tới khi khuỷu ngang hoặc thấp hơn mặt ghế một chút.'],
+    err:[['Hạ quá sâu','vai trước bị kéo căng. Dừng khi khuỷu thấp hơn mặt ghế một chút.'],['Cổ tay gập ra sau','giữ cổ tay thẳng trên cẳng tay.'],['Nhấc mông khỏi ghế','giảm kg, đạp chắc chân xuống sàn.']]},
+  'db-cs-row':{what:'Nằm úp ngực lên ghế dốc và kéo hai tạ. Ghế đỡ thân nên lưng dưới gần như không phải giữ tải.', sub:'Vai sau, tay trước', bench:'Dốc 45°', rep:'10–12 lần', rest:'90 giây', tempo:'Kéo 1 · Hạ 3', t:[1.2,3], a:'Hạ · hít vào', b:'Kéo · thở ra',
+    pre:['Chỉnh lưng ghế khoảng 45°, kiểm tra chốt. Đặt hai tạ hai bên ghế.','Úp ngực vào tựa lưng, hai chân đứng hai bên đệm ngồi, mũi chân bám sàn.','Đầu nằm qua mép trên của ghế, cổ thẳng theo lưng.'],
+    steps:['Để hai tạ treo thẳng dưới vai.','Thở ra, kéo hai khuỷu ra sau về phía hông.','Siết hai bả vai lại 1 giây ở trên cùng.','Hít vào, hạ chậm 3 giây.'],
+    err:[['Nhấc ngực khỏi ghế','lưng dưới giật tạ lên. Giữ ngực chạm đệm suốt hiệp.'],['Nhún vai lên tai','kéo bả vai xuống trước rồi mới kéo khuỷu.'],['Ngửa cổ nhìn lên','mắt nhìn sàn phía trước ghế.']]},
+  'db-fly':{what:'Mở rộng hai tay rồi khép lại như đang ôm một thân cây. Ngực làm việc chính, tay chỉ giữ tạ.', sub:'Vai trước, tay trước', bench:'Phẳng 0°', rep:'10–15 lần', rest:'75 giây', tempo:'Khép 2 · Mở 3', t:[2,3], a:'Mở · hít vào', b:'Khép · thở ra', view:'Hình lớn: nhìn từ trên xuống. Hình nhỏ: nhìn từ phía chân, đã bỏ chân cho dễ thấy.',
+    pre:['Để ghế phẳng. Chọn khoảng một nửa số kg của bài đẩy ngực ngang.','Nằm xuống, đẩy hai tạ lên trên ngực, lòng bàn tay hướng vào nhau.','Khuỷu hơi cong và giữ nguyên góc này suốt hiệp.'],
+    steps:['Hít vào, mở hai tay sang ngang theo hình vòng cung, chậm 3 giây.','Dừng khi thấy căng ngực, khuỷu không thấp hơn mặt ghế.','Thở ra, khép tay theo đúng đường cũ tới khi hai tạ gần nhau trên ngực.'],
+    err:[['Duỗi thẳng khuỷu','khớp khuỷu và vai chịu lực lớn. Giữ khuỷu hơi cong.'],['Gập khuỷu nhiều dần','bài biến thành đẩy ngực. Giảm kg.'],['Mở quá sâu','vai trước bị kéo căng. Dừng khi khuỷu ngang mặt ghế.']]},
+  'dead-bug':{what:'Giữ lưng dưới áp sàn trong lúc duỗi tay và chân đối bên. Bài tập khả năng giữ lưng ổn định, không cần tạ.', sub:'Bụng chéo', bench:'Không dùng ghế', rep:'8 lần mỗi bên', rest:'60 giây', tempo:'Duỗi 3 · Về 2', t:[3,2], a:'Về · hít vào', b:'Duỗi · thở ra',
+    pre:['Nằm ngửa trên thảm, hai tay thẳng lên trần.','Nhấc chân, hông và gối cong 90°.','Ép lưng dưới xuống sàn tới khi không còn khe hở.'],
+    steps:['Thở ra, từ từ duỗi một chân và hạ tay bên kia về phía sau đầu.','Dừng khi gót cách sàn một chút, hoặc sớm hơn nếu lưng sắp bật lên.','Hít vào, đưa tay chân về vị trí đầu rồi đổi bên.'],
+    err:[['Lưng dưới bật khỏi sàn','bụng đã mất lực giữ. Duỗi ngắn lại.'],['Làm quá nhanh','đếm đủ 3 giây khi duỗi.'],['Nín thở','thở ra đều trong lúc duỗi.']]}
+};
+const SORE_NOTE = '<b>Đau cơ hay chấn thương?</b> Đau âm ỉ ở bắp cơ, bắt đầu sau tập 1–2 ngày rồi hết sau vài ngày thường là đau cơ do tập. Dừng bài nếu đau nhói, đau ngay tại khớp, tê hoặc yếu tay. Đi khám nếu còn đau sau 7 ngày. Đau tức ngực kèm khó thở, vã mồ hôi hoặc lan ra tay, hàm: gọi cấp cứu 115.';
+
+function bookPage(id){
+  const b=BOOK[id], e=EX[id], big=BK.spec(id).big==='B'?1:0, ul=a=>a.map(x=>`<li>${x}</li>`).join('');
+  return `${BK.defs}<div class="bk-fig bk-main">${BK.svg(id,big,{labels:1})}</div>
+    <div class="bk-key"><span><i class="k1"></i>Cơ chính</span><span><i class="k2"></i>Cơ phụ</span>${b.view?`<span>${b.view}</span>`:''}</div>
+    <p class="bk-what">${b.what}</p>
+    <div class="bk-two"><figure><div class="bk-fig">${BK.svg(id,0,{cap:b.a})}</div><figcaption>${b.a}</figcaption></figure><figure><div class="bk-fig">${BK.svg(id,1,{cap:b.b})}</div><figcaption>${b.b}</figcaption></figure></div>
+    <figure class="bk-move"><div class="bk-fig" id="bk-anim"></div><figcaption><b id="bk-phase"></b></figcaption></figure>
+    <dl class="bk-dose"><div><dt>Mỗi hiệp</dt><dd>${b.rep}</dd></div><div><dt>Nghỉ</dt><dd>${b.rest}</dd></div><div><dt>Nhịp (giây)</dt><dd>${b.tempo}</dd></div><div><dt>Ghế</dt><dd>${b.bench}</dd></div></dl>
+    <dl class="kv"><dt>Cơ chính</dt><dd>${esc(e.mu)}</dd><dt>Cơ phụ</dt><dd>${b.sub}</dd></dl>
+    <div class="bk-sec"><h4>Chuẩn bị</h4><ul class="tips">${ul(b.pre)}</ul></div>
+    <div class="bk-sec"><h4>Các bước</h4><ol class="tips">${ul(b.steps)}</ol></div>
+    <div class="bk-sec"><h4>Lỗi hay gặp và cách sửa</h4><ul class="tips">${b.err.map(x=>`<li><b>${x[0]}:</b> ${x[1]}</li>`).join('')}</ul></div>
+    <div class="note-box small">${SORE_NOTE}</div>`;
+}
+function mountBook(id){
+  const box=$('#bk-anim'), ph=$('#bk-phase'), b=BOOK[id], hold=.6;
+  if(!box) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ box.parentNode.hidden=true; return; }
+  box.innerHTML=`<svg viewBox="${BK.vb(id).join(' ')}" aria-hidden="true">${BK.bg(id)}<g class="bk-body"></g></svg>`;
+  const g=box.querySelector('.bk-body'), T=b.t[0]+b.t[1]+2*hold; let t0=null, last=0;
+  (function step(t){
+    if(!box.isConnected) return;
+    if(t){ if(t0===null) t0=t; if(t-last>32){ last=t; const s=((t-t0)/1000)%T; let k,up;
+      if(s<b.t[0]){ k=ease(s/b.t[0]); up=1; } else if(s<b.t[0]+hold){ k=1; up=1; } else if(s<b.t[0]+hold+b.t[1]){ k=1-ease((s-b.t[0]-hold)/b.t[1]); up=0; } else { k=0; up=0; }
+      g.innerHTML=BK.raw(id,k).o; const c=up?b.b:b.a; if(ph.textContent!==c) ph.textContent=c; } }
+    requestAnimationFrame(step);
+  })();
+}
+
+/* kế hoạch ở nhà: chỉ thêm khi người dùng bấm, không đổi kế hoạch cũ */
+const HOME_PLANS = [
+  {id:'h-nguc-lung', day:1, name:'Ở nhà: Ngực + Lưng', blocks:[
+    {sets:2, rest:90, ex:[{id:'db-incline',reps:'8-12'},{id:'db-row',reps:'8-12'}]},
+    {sets:2, rest:90, ex:[{id:'db-bench',reps:'8-12'},{id:'db-cs-row',reps:'10-12'}]},
+    {sets:2, rest:75, ex:[{id:'db-fly',reps:'10-15'},{id:'dead-bug',reps:'8'}]}
+  ]}
+];
+function homeCard(){
+  const p=HOME_PLANS.find(x=>!planById(x.id)); if(!p) return '';
+  return `<section class="sec"><div class="card plan"><div class="plan-h"><h3>${esc(p.name)}</h3><span class="tag">2 tạ đơn + ghế</span></div>
+    <div>${blockPreview(p)}</div>
+    <p class="muted small" style="margin:0">Hai tuần đầu tập 2 hiệp mỗi bài, dừng khi còn làm thêm được khoảng 3 lần. Không còn đau cơ khi tới buổi sau thì sửa lên 3 hiệp. Ghi kg của một tay, tối đa ${HOME_MAX_KG} kg.</p>
+    <div class="row"><button class="btn pri" data-act="home-add" data-id="${p.id}" data-day="1">Thêm và đặt vào ${DOW_FULL[p.day]}</button><button class="btn" data-act="home-add" data-id="${p.id}">Chỉ thêm</button></div></div></section>`;
+}
+function addHome(id, setDay){ const p=HOME_PLANS.find(x=>x.id===id); if(!p||planById(id)) return; const {day,...q}=p; S.plans.push(clone(q)); if(setDay) S.schedule[day]=id; save(); render(); toast(setDay?'Đã đặt vào '+DOW_FULL[day]:'Đã thêm kế hoạch'); }
+
 function openDetail(id){
   const e = EX[id]; const logs = S.logs[id]||[];
   const u = unitOf(id);
@@ -832,9 +1087,9 @@ function openDetail(id){
   const bt = breathType(id), br = BREATH[bt], pat = PAT_OF[id] || 'curl';
   const yt = q => 'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
   const body = `<div class="stack">
-    <div class="fig-box" id="fig-box"></div>
+    ${BOOK[id]?bookPage(id):'<div class="fig-box" id="fig-box"></div>'}
     <div class="card stack" style="padding:12px"><b style="font-weight:600">Cách thở: ${br.t}</b><ol class="tips">${br.s.map(x=>`<li>${x}</li>`).join('')}</ol>${br.warn?`<div class="note-box warn small">${br.warn}</div>`:''}</div>
-    <div class="card stack" style="padding:12px"><b style="font-weight:600">Tránh chấn thương</b><ul class="tips">${safetyOf(pat).map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    ${BOOK[id]?'':`<div class="card stack" style="padding:12px"><b style="font-weight:600">Tránh chấn thương</b><ul class="tips">${safetyOf(pat).map(x=>`<li>${x}</li>`).join('')}</ul></div>`}
     ${OVER_FACE.has(id)?`<div class="note-box warn small"><b>Tạ ở trên mặt, cổ hoặc đầu:</b> trước mỗi hiệp, kiểm tra dấu “|” đã khớp với “▲” trên mặt số. Dùng mức nhẹ hơn một nấc so với bài khác cùng nhóm, nắm chắc tay cầm, dừng khi còn dư 2–3 lần. Tờ hướng dẫn của hãng cảnh báo tấm tạ có thể tuột khi dụng cụ cũ đi.</div>`:''}
     <div><label class="lbl">Video hướng dẫn trên YouTube</label><div class="row"><a class="btn sm" href="${yt(e.en+' proper form')}" target="_blank" rel="noopener">Tiếng Anh: ${esc(e.en)}</a><a class="btn sm" href="${yt(e.vn+' hướng dẫn')}" target="_blank" rel="noopener">Tiếng Việt</a></div></div>
     <div><label class="lbl">Ảnh/video của tôi</label>${gridBox(id, null)}<p class="small muted" style="margin:6px 0 0">Quay góc nghiêng, khoảng 15–30 giây. Video trên 20 MB được nén tự động (mất tiếng).</p></div>
@@ -866,7 +1121,7 @@ function openDetail(id){
       save(); closeSheet(); render(); toast('Đã thêm vào “'+p.name+'”');
     }
   }});
-  mountFig(dsh.el.querySelector('#fig-box'), id);
+  if(BOOK[id]) mountBook(id); else mountFig(dsh.el.querySelector('#fig-box'), id);
 }
 
 /* trình sửa kế hoạch */
@@ -981,7 +1236,7 @@ const PAT_IDS = {
   pushup:'pushup decline-pushup',
   dip:'chest-dip tri-dip bench-dip',
   pull:'pullup chinup lat-pulldown cg-pulldown', straightpd:'straight-pulldown', pullover:'db-pullover',
-  row:'bb-row db-row tbar-row cs-row', invrow:'inverted-row',
+  row:'bb-row db-row tbar-row cs-row db-cs-row', invrow:'inverted-row',
   srow:'cable-row face-pull',
   ohp:'ohp landmine', ohpSeat:'db-shoulder arnold machine-shoulder',
   raise:'front-raise', latraise:'lat-raise cable-lat-raise', revfly:'rear-fly reverse-pec',
@@ -1606,6 +1861,7 @@ document.addEventListener('click', ev=>{
       if(A){ toast('Đang có buổi tập dở, hãy kết thúc trước'); tab='today'; render(); return; }
       startWorkout(p); break; }
     case 'quick': openQuick(); break;
+    case 'home-add': addHome(b.dataset.id, !!b.dataset.day); break;
     case 'new-plan': openEditor(null); break;
     case 'edit-plan': openEditor(planById(b.dataset.id)); break;
     case 'dup-plan': { const p=clone(planById(b.dataset.id)); p.id='p-'+uid(); p.name+=' (bản sao)'; S.plans.push(p); save(); render(); toast('Đã nhân bản'); break; }
