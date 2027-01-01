@@ -1,4 +1,5 @@
 <title>Sổ Tập Tạ</title>
+<meta name="claude:search" content="Sổ ghi buổi tập tạ trên điện thoại: kế hoạch superset theo tuần, đánh dấu hiệp đã xong, nhớ số kg và lịch sử. Có thư viện bài tập tìm theo nhóm cơ, hình giải phẫu tô màu cơ, cách thở, khởi động và giãn cơ. Còn gọi là nhật ký tập gym, gym log, workout tracker.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -352,10 +353,10 @@ lat-pulldown|lung|Kéo cáp xuống tay rộng|Lat Pulldown|Cáp|Xô|c
 cg-pulldown|lung|Kéo cáp xuống tay hẹp|Close-grip Pulldown|Cáp|Xô dưới|c
 bb-row|lung|Chèo tạ đòn|Barbell Row|Tạ đòn|Lưng giữa, xô|c
 db-row|lung|Chèo tạ đơn một tay|One-arm Dumbbell Row|Tạ đơn|Xô|c
+db-cs-row|lung|Chèo tạ đơn nằm sấp ghế dốc|Chest-supported Dumbbell Row|Tạ đơn|Lưng giữa, xô|c
 cable-row|lung|Chèo cáp ngồi|Seated Cable Row|Cáp|Lưng giữa|c
 tbar-row|lung|Chèo T-bar|T-Bar Row|Tạ đòn|Lưng giữa|c
 cs-row|lung|Chèo máy tựa ngực|Chest-supported Row|Máy|Lưng giữa|c
-db-cs-row|lung|Chèo tạ đơn tì ngực ghế dốc|Chest-Supported Dumbbell Row|Tạ đơn|Lưng giữa, xô|c
 inverted-row|lung|Chèo ngược người|Inverted Row|Trọng lượng cơ thể|Lưng giữa|b
 deadlift|lung|Deadlift|Conventional Deadlift|Tạ đòn|Lưng dưới, đùi sau, mông|c
 rack-pull|lung|Kéo tạ từ giá|Rack Pull|Tạ đòn|Lưng trên, lưng dưới|c
@@ -441,11 +442,11 @@ const unitOf = id => EX[id] && EX[id].k === 't' ? 'giây' : 'lần';
 
 function defaultPlans(){
   return [
-    {id:'p-push-pull', name:'Ngực + Lưng', blocks:[
-      {sets:4, rest:120, ex:[{id:'bb-bench',reps:'6-8'},{id:'bb-row',reps:'6-8'}]},
-      {sets:3, rest:90, ex:[{id:'db-incline',reps:'8-10'},{id:'lat-pulldown',reps:'8-10'}]},
-      {sets:3, rest:75, ex:[{id:'cable-cross',reps:'12-15'},{id:'cable-row',reps:'10-12'}]},
-      {sets:3, rest:60, ex:[{id:'hanging-raise',reps:'10-15'},{id:'plank',reps:'45'}]}
+    {id:'p-push-pull', name:'Ngực + Lưng', home:1, blocks:[
+      {sets:4, rest:120, ex:[{id:'db-bench',reps:'6-8'},{id:'db-row',reps:'6-8'}]},
+      {sets:3, rest:90, ex:[{id:'db-incline',reps:'8-10'},{id:'db-cs-row',reps:'8-10'}]},
+      {sets:3, rest:75, ex:[{id:'db-fly',reps:'12-15'},{id:'db-pullover',reps:'10-12'}]},
+      {sets:3, rest:60, ex:[{id:'lying-raise',reps:'10-15'},{id:'plank',reps:'45'}]}
     ]},
     {id:'p-shoulder-arm', name:'Vai + Tay', blocks:[
       {sets:4, rest:90, ex:[{id:'db-shoulder',reps:'8-10'},{id:'face-pull',reps:'12-15'}]},
@@ -496,6 +497,15 @@ function lsGet(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ r
 function lsSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 const saved = lsGet(LS_KEY); if(saved && saved.plans) S = Object.assign(S, saved);
 A = lsGet(LS_ACTIVE);
+// Tập tại nhà chỉ có ghế + tạ đơn: đổi các bài tạ đòn, cáp, xà trong buổi Ngực + Lưng (chạy một lần)
+const HOME_SWAP = {'bb-bench':'db-bench','bb-row':'db-row','lat-pulldown':'db-cs-row','cable-cross':'db-fly','cable-row':'db-pullover','hanging-raise':'lying-raise'};
+function homeMigrate(){
+  const sw = o => o.blocks.forEach(b=>b.ex.forEach(x=>{ if(HOME_SWAP[x.id]) x.id = HOME_SWAP[x.id]; }));
+  const p = S.plans.find(x=>x.id==='p-push-pull');
+  if(p && !p.home){ sw(p); p.home = 1; save(); }
+  if(A && A.planId==='p-push-pull' && !A.home){ sw(A); A.home = 1; saveActive(); }
+}
+homeMigrate();
 
 let db = null, dbUid = null, lastSynced = {core:'', logs:'', media:''}, writing = Promise.resolve(), saveTimer = null;
 const coreDoc = () => db.doc('data/users/'+dbUid+'/core');
@@ -539,6 +549,7 @@ async function initDb(){
     if(cs.exists){ const c=cs.data(); S.plans=c.plans||S.plans; S.schedule=c.schedule||{}; S.sessions=c.sessions||[]; lastSynced.core=JSON.stringify(corePart()); }
     if(ls.exists){ S.logs = clone(ls.data().logs||{}); lastSynced.logs=JSON.stringify(logsPart()); }
     S.plans = clone(S.plans); S.schedule = clone(S.schedule); S.sessions = clone(S.sessions);
+    homeMigrate();
     lsSet(LS_KEY, S);
     setSync('Đã lưu vào tài khoản', true);
     if(!cs.exists || !ls.exists || !ms.exists) pushDb();
@@ -1236,7 +1247,7 @@ const PAT_IDS = {
   pushup:'pushup decline-pushup',
   dip:'chest-dip tri-dip bench-dip',
   pull:'pullup chinup lat-pulldown cg-pulldown', straightpd:'straight-pulldown', pullover:'db-pullover',
-  row:'bb-row db-row tbar-row cs-row db-cs-row', invrow:'inverted-row',
+  row:'bb-row db-row db-cs-row tbar-row cs-row', invrow:'inverted-row',
   srow:'cable-row face-pull',
   ohp:'ohp landmine', ohpSeat:'db-shoulder arnold machine-shoulder',
   raise:'front-raise', latraise:'lat-raise cable-lat-raise', revfly:'rear-fly reverse-pec',
@@ -1653,7 +1664,7 @@ const WU = {
         {id:'pushup-easy', n:'Hít đất nhẹ', dose:'8–10 lần', how:'Chống gối hoặc chống tay lên ghế, xuống chậm.'}],
   lung:[{id:'cat-cow', n:'Mèo – bò', dose:'8 lần', how:'Quỳ bốn điểm. Hít vào: võng lưng, ngẩng đầu. Thở ra: cong lưng, cúi đầu.'},
         {id:'tspine', n:'Xoay lưng trên khi quỳ', dose:'6 lần mỗi bên', how:'Quỳ bốn điểm, một tay đặt sau đầu, xoay khuỷu xuống dưới người rồi mở lên trần.'},
-        {id:'scap-pull', n:'Treo xà hạ bả vai', dose:'8 lần', how:'Treo xà tay thẳng, kéo bả vai xuống để người nhích lên vài cm, không gập tay.'},
+        {id:'light-row', n:'Chèo tạ đơn nhẹ', dose:'10 lần mỗi tay', how:'Một tay và một gối chống lên ghế, chèo tạ rất nhẹ về phía hông, siết bả vai ở cuối.'},
         {id:'band-apart', n:'Kéo giãn dây kháng lực', dose:'15 lần', how:'Tay thẳng ngang ngực, kéo dây ra hai bên, siết bả vai.'}],
   vai:[{id:'arm-circle', n:'Xoay khớp vai', dose:'10 vòng ra trước, 10 vòng ra sau', how:'Dang tay ngang vai, xoay từ vòng nhỏ tới vòng lớn.'},
        {id:'ext-rot', n:'Xoay vai ra ngoài với dây', dose:'12 lần mỗi bên', how:'Khuỷu kẹp sát hông, gập 90°, xoay cẳng tay ra ngoài rồi về chậm.'},
